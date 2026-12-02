@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101014">
+  <title>kanbamabstudio — Kreasi Web</title>
+
+  <!-- Font baru -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101014;
+      --surface: #1b1b22;
+      --text: #f5f2ee;
+      --muted: #aaa5b2;
+      --accent: #c8ff6a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    .brand,
+    .intro-title {
+      font-family: "Space Grotesk", sans-serif;
+    }
+
+    /* Layar pembuka */
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 45%, #c8ff6a18, transparent 38%),
+        var(--background);
+      animation: intro-out 0.7s ease 2.8s forwards;
+    }
+
+    .intro-title {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.02em;
+      padding: 1rem;
+      color: var(--accent);
+      font-size: clamp(2rem, 8vw, 6rem);
+      font-weight: 700;
+      letter-spacing: -0.075em;
+    }
+
+    .intro-title span {
+      display: inline-block;
+      opacity: 0;
+      transform-origin: center bottom;
+      animation: letter-flip 0.7s cubic-bezier(.2, .8, .2, 1) forwards;
+      animation-delay: calc(var(--i) * 65ms);
+    }
+
+    @keyframes letter-flip {
+      0% {
+        opacity: 0;
+        transform: translateY(35px) rotateX(-90deg) scale(0.75);
+        filter: blur(8px);
+      }
+
+      65% {
+        opacity: 1;
+        transform: translateY(-7px) rotateX(12deg) scale(1.05);
+        filter: blur(0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes intro-out {
+      to {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+    }
+
+    /* Isi halaman */
+    .container {
+      width: min(1100px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid #ffffff18;
+    }
+
+    .brand {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    nav a {
+      margin-left: 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .hero {
+      padding: 100px 0 75px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 16px 0;
+      font-size: clamp(2.5rem, 7vw, 5.5rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+    }
+
+    .hero p {
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .projects {
+      padding: 20px 0 90px;
+    }
+
+    .projects h2 {
+      margin-bottom: 24px;
+      font-size: 1.6rem;
+    }
+
+    .upload-button {
+      display: inline-block;
+      margin: 0 0 24px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #101014;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms ease;
+    }
+
+    .upload-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .project {
+      display: flex;
+      min-height: 250px;
+      padding: 24px;
+      flex-direction: column;
+      align-items: flex-start;
+      border: 1px solid #ffffff12;
+      border-radius: 18px;
+      background: var(--surface);
+      color: var(--text);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .project-number {
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .project h3 {
+      margin: 40px 0 12px;
+      overflow-wrap: anywhere;
+      font-size: 1.3rem;
+    }
+
+    .project p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .action-button {
+      display: inline-block;
+      padding: 10px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--accent);
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .action-button:hover {
+      background: var(--accent);
+      color: #101014;
+    }
+
+    .preview-modal {
+      position: fixed;
+      inset: 5%;
+      z-index: 20;
+      padding: 50px 12px 12px;
+      border: 1px solid #ffffff30;
+      border-radius: 16px;
+      background: var(--surface);
+    }
+
+    .preview-modal[hidden] {
+      display: none;
+    }
+
+    .preview-modal iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 8px;
+      background: white;
+    }
+
+    .close-button {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #101014;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 24px 0;
+      border-top: 1px solid #ffffff18;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 500px) {
+      .hero {
+        padding-top: 70px;
+      }
+
+      nav a {
+        margin-left: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .intro {
+        visibility: hidden;
+      }
+
+      .intro-title span {
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="intro" aria-label="kanbamabstudio">
+    <div class="intro-title" id="animated-title"></div>
+  </div>
+
+  <div class="container">
+    <header>
+      <a class="brand" href="#">kanbamabstudio</a>
+
+      <nav aria-label="Navigasi utama">
+        <a href="#karya">Karya</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="tentang">
+        <div class="eyebrow">Kumpulan eksperimen web</div>
+        <h1>Ide kecil, dibuat jadi sesuatu yang bisa dibuka.</h1>
+        <p>
+          Selamat datang di ruang untuk memajang kreasi HTML-ku.
+          Jelajahi proyek, eksperimen desain, dan hal-hal yang sedang kubuat.
+        </p>
+      </section>
+
+      <section class="projects" id="karya">
+        <h2>Karya pilihan</h2>
+
+        <label class="upload-button" for="html-files">
+          + Pilih file HTML
+        </label>
+
+        <input
+          id="html-files"
+          type="file"
+          accept=".html,text/html"
+          multiple
+          hidden
+        >
+
+        <div class="grid" id="project-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 kanbamabstudio
+    </footer>
+  </div>
+
+  <div class="preview-modal" id="preview-modal" hidden>
+    <button class="close-button" id="close-preview" type="button">
+      Tutup ✕
+    </button>
+
+    <iframe
+      id="preview-frame"
+      title="Pratinjau karya"
+      sandbox="allow-scripts"
+    ></iframe>
+  </div>
+
+  <script>
+    // Animasi huruf pembuka
+    const title = "kanbamabstudio";
+    const titleContainer = document.getElementById("animated-title");
+
+    [...title].forEach((letter, index) => {
+      const span = document.createElement("span");
+      span.textContent = letter;
+      span.style.setProperty("--i", index);
+      titleContainer.appendChild(span);
+    });
+
+    // Pilih dan tampilkan file HTML
+    const fileInput = document.getElementById("html-files");
+    const projectList = document.getElementById("project-list");
+    const modal = document.getElementById("preview-modal");
+    const previewFrame = document.getElementById("preview-frame");
+    const closeButton = document.getElementById("close-preview");
+
+    let projectCount = 0;
+
+    fileInput.addEventListener("change", () => {
+      const files = [...fileInput.files];
+
+      files.forEach((file) => {
+        if (!file.name.toLowerCase().endsWith(".html")) {
+          return;
+        }
+
+        projectCount += 1;
+
+        // URL ini dipakai untuk pratinjau dan tombol unduh.
+        const fileUrl = URL.createObjectURL(file);
+
+        const card = document.createElement("article");
+        card.className = "project";
+
+        const label = document.createElement("span");
+        label.className = "project-number";
+        label.textContent = `Karya ${String(projectCount).padStart(2, "0")}`;
+
+        const heading = document.createElement("h3");
+        heading.textContent = file.name;
+
+        const description = document.createElement("p");
+        description.textContent = "File HTML siap dibuka atau diunduh.";
+
+        const actions = document.createElement("div");
+        actions.className = "project-actions";
+
+        const previewButton = document.createElement("button");
+        previewButton.className = "action-button";
+        previewButton.type = "button";
+        previewButton.textContent = "Lihat karya";
+
+        previewButton.addEventListener("click", () => {
+          previewFrame.src = fileUrl;
+          modal.hidden = false;
+        });
+
+        const downloadLink = document.createElement("a");
+        downloadLink.className = "action-button";
+        downloadLink.href = fileUrl;
+        downloadLink.download = file.name;
+        downloadLink.textContent = "Unduh file";
+
+        actions.append(previewButton, downloadLink);
+        card.append(label, heading, description, actions);
+        projectList.appendChild(card);
+      });
+
+      // Memungkinkan memilih file yang sama lagi nanti.
+      fileInput.value = "";
+    });
+
+    function closePreview() {
+      modal.hidden = true;
+      previewFrame.src = "about:blank";
+    }
+
+    closeButton.addEventListener("click", closePreview);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) {
+        closePreview();
+      }
+    });
+  </script>
+</body>
+</html>
